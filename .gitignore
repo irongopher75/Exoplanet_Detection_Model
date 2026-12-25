@@ -41,3 +41,6 @@ outputs/
 # IDE
 .vscode/
 .idea/
+
+# Secrets
+.env
