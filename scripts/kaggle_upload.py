@@ -6,11 +6,11 @@ def upload_to_kaggle():
     print("🚀 Preparing for Kaggle migration...")
     
     # Set Kaggle credentials
-    # The token you provided is KGAT_ + a 32-character key.
-    # Some parts of the Kaggle API prefer KAGGLE_KEY.
-    os.environ['KAGGLE_USERNAME'] = "vishnuupanicker"
-    os.environ['KAGGLE_KEY'] = "be80a85e16188167b396e8f05a84c682" # Stripped KGAT_ prefix
-    os.environ['KAGGLE_API_TOKEN'] = "KGAT_be80a85e16188167b396e8f05a84c682"
+    # Keys come from the environment. Never hardcode them here.
+    os.environ.setdefault('KAGGLE_USERNAME', "vishnuupanicker")
+    if not (os.environ.get('KAGGLE_API_TOKEN') or os.environ.get('KAGGLE_KEY')):
+        print("❌ Set KAGGLE_API_TOKEN or KAGGLE_KEY in your environment.")
+        return
     
     # Note: Skipping kagglehub.login()
 

@@ -2,7 +2,10 @@ import os
 import requests
 
 def test_kaggle_token():
-    token = "KGAT_be80a85e16188167b396e8f05a84c682"
+    token = os.environ.get("KAGGLE_API_TOKEN")
+    if not token:
+        print("❌ Set KAGGLE_API_TOKEN in your environment.")
+        return
     url = "https://www.kaggle.com/api/v1/hello"
     
     headers = {

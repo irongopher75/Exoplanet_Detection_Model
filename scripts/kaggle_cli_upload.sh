@@ -2,8 +2,9 @@
 
 # Configuration
 export MODEL_DIR="outputs/checkpoints"
-export KAGGLE_USERNAME="vishnuupanicker"
-export KAGGLE_KEY="b4d7088f17c1e0c8995ad7ea3a072a96"
+export KAGGLE_USERNAME="${KAGGLE_USERNAME:-vishnuupanicker}"
+: "${KAGGLE_KEY:?Set KAGGLE_KEY in your environment}"
+export KAGGLE_KEY
 
 echo "🔍 Checking for Kaggle CLI..."
 # Add standard Python bin paths to PATH just in case
